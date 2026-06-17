@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Users — Auth Portal</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-brand"><span class="brand-logo">A</span> Auth Portal</div>
+    <div class="nav-links">
+      <a href="dashboard.html">Dashboard</a>
+      <a href="profile.html">Profile</a>
+      <a href="users.html" class="active">Users</a>
+      <a href="#" data-logout>Logout</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+      <div>
+        <h1 class="page-title">User management</h1>
+        <p class="page-subtitle">Create, edit and delete users (CRUD over MySQL)</p>
+      </div>
+      <button class="btn btn-sm" id="addUserBtn">+ Add user</button>
+    </div>
+
+    <div id="pageAlert" class="alert"></div>
+
+    <div class="card">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Full name</th>
+              <th>Email</th>
+              <th>Phone (E.164)</th>
+              <th>Country</th>
+              <th>Created</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="usersTbody"></tbody>
+        </table>
+      </div>
+      <div id="usersEmpty" class="empty-state" style="display:none;">No users found. Add the first one!</div>
+    </div>
+  </div>
+
+  <!-- Add / Edit modal -->
+  <div class="modal-overlay" id="userModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modalTitle">Add User</h2>
+        <button type="button" class="modal-close" id="modalClose">&times;</button>
+      </div>
+
+      <div id="modalAlert" class="alert"></div>
+
+      <form id="userForm" novalidate>
+        <div class="form-group">
+          <label for="fullName">Full name</label>
+          <input type="text" id="fullName" name="fullName" />
+          <span class="field-error" id="fullName-error"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" />
+          <span class="field-error" id="email-error"></span>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="country">Country</label>
+            <select id="country" name="country"></select>
+            <span class="field-error" id="country-error"></span>
+          </div>
+          <div class="form-group">
+            <label for="phoneNumber">Phone number</label>
+            <input type="tel" id="phoneNumber" name="phoneNumber" />
+            <span class="field-error" id="phoneNumber-error"></span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <div class="password-wrap">
+            <input type="password" id="password" name="password" autocomplete="new-password" />
+            <button type="button" class="toggle-password" data-target="password">Show</button>
+          </div>
+          <span class="field-error" id="password-error"></span>
+          <small id="passwordHint" style="color:var(--muted); font-size:12px;"></small>
+        </div>
+
+        <div style="display:flex; gap:10px;">
+          <button type="button" class="btn btn-secondary" id="modalCancel">Cancel</button>
+          <button type="submit" class="btn">
+            <span class="spinner"></span>
+            <span class="btn-text">Save user</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/users.js"></script>
+</body>
+</html>

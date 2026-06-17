@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign Up — Auth Portal</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="auth-wrapper">
+    <div class="auth-card">
+      <div class="brand">
+        <div class="brand-logo">A</div>
+      </div>
+      <h1>Create your account</h1>
+      <p class="subtitle">Join Auth Portal in a few seconds</p>
+
+      <div id="formAlert" class="alert"></div>
+
+      <form id="signupForm" novalidate>
+        <div class="form-group">
+          <label for="fullName">Full name</label>
+          <input type="text" id="fullName" name="fullName" placeholder="Jane Doe" autocomplete="name" />
+          <span class="field-error" id="fullName-error"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" />
+          <span class="field-error" id="email-error"></span>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="country">Country</label>
+            <select id="country" name="country">
+              <option value="">Loading…</option>
+            </select>
+            <span class="field-error" id="country-error"></span>
+          </div>
+          <div class="form-group">
+            <label for="phoneNumber">Phone number</label>
+            <input type="tel" id="phoneNumber" name="phoneNumber" placeholder="70 123 456" autocomplete="tel" />
+            <span class="field-error" id="phoneNumber-error"></span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <div class="password-wrap">
+            <input type="password" id="password" name="password" placeholder="••••••••" autocomplete="new-password" />
+            <button type="button" class="toggle-password" data-target="password">Show</button>
+          </div>
+          <span class="field-error" id="password-error"></span>
+          <ul class="password-hints" id="passwordHints">
+            <li data-rule="length">At least 8 characters</li>
+            <li data-rule="upper">One uppercase letter</li>
+            <li data-rule="lower">One lowercase letter</li>
+            <li data-rule="number">One number</li>
+            <li data-rule="special">One special character</li>
+          </ul>
+        </div>
+
+        <div class="form-group">
+          <label for="confirmPassword">Confirm password</label>
+          <div class="password-wrap">
+            <input type="password" id="confirmPassword" name="confirmPassword" placeholder="••••••••" autocomplete="new-password" />
+            <button type="button" class="toggle-password" data-target="confirmPassword">Show</button>
+          </div>
+          <span class="field-error" id="confirmPassword-error"></span>
+        </div>
+
+        <button type="submit" class="btn">
+          <span class="spinner"></span>
+          <span class="btn-text">Create account</span>
+        </button>
+      </form>
+
+      <div class="auth-footer">
+        Already have an account? <a href="login.html">Log in</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

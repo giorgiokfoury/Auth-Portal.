@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — Auth Portal</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-brand"><span class="brand-logo">A</span> Auth Portal</div>
+    <div class="nav-links">
+      <a href="dashboard.html" class="active">Dashboard</a>
+      <a href="profile.html">Profile</a>
+      <a href="users.html">Users</a>
+      <a href="#" data-logout>Logout</a>
+    </div>
+  </nav>
+
+  <!-- Status area: shown while loading or when an error occurs -->
+  <div class="container" id="dashboardStatus">
+    <div id="pageAlert" class="alert"></div>
+    <p id="dashboardLoading" class="loading-text">Loading your dashboard…</p>
+  </div>
+
+  <div class="container" id="dashboardMain" style="display:none;">
+    <div class="welcome-banner">
+      <h1>Welcome, <span id="welcomeName">…</span> 👋</h1>
+      <p>Here is an overview of your account.</p>
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat">
+        <div class="stat-label">Full name</div>
+        <div class="stat-value" id="userFullName">…</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Email</div>
+        <div class="stat-value" id="userEmail">…</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Phone number</div>
+        <div class="stat-value" id="userPhone">…</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Account created</div>
+        <div class="stat-value" id="userCreated">…</div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:20px;">
+      <h2>Quick actions</h2>
+      <div class="hero-actions" style="justify-content:flex-start;">
+        <a class="btn btn-sm" href="profile.html">Edit Profile</a>
+        <a class="btn btn-sm btn-secondary" href="users.html">Manage Users</a>
+        <button class="btn btn-sm btn-danger" data-logout>Logout</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

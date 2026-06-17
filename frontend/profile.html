@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile — Auth Portal</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-brand"><span class="brand-logo">A</span> Auth Portal</div>
+    <div class="nav-links">
+      <a href="dashboard.html">Dashboard</a>
+      <a href="profile.html" class="active">Profile</a>
+      <a href="users.html">Users</a>
+      <a href="#" data-logout>Logout</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <h1 class="page-title">Your profile</h1>
+    <p class="page-subtitle">View and update your account information</p>
+
+    <div class="card">
+      <div id="formAlert" class="alert"></div>
+      <p id="profileLoading" class="loading-text">Loading profile…</p>
+
+      <form id="profileForm" novalidate style="display:none;">
+        <div class="form-group">
+          <label for="fullName">Full name</label>
+          <input type="text" id="fullName" name="fullName" autocomplete="name" />
+          <span class="field-error" id="fullName-error"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" autocomplete="email" />
+          <span class="field-error" id="email-error"></span>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="country">Country</label>
+            <select id="country" name="country"></select>
+            <span class="field-error" id="country-error"></span>
+          </div>
+          <div class="form-group">
+            <label for="phoneNumber">Phone number</label>
+            <input type="tel" id="phoneNumber" name="phoneNumber" autocomplete="tel" />
+            <span class="field-error" id="phoneNumber-error"></span>
+          </div>
+        </div>
+
+        <button type="submit" class="btn">
+          <span class="spinner"></span>
+          <span class="btn-text">Save changes</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/profile.js"></script>
+</body>
+</html>
