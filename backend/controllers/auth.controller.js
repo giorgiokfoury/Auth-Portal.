@@ -53,16 +53,23 @@ async function signup(req, res, next) {
     const passwordHash = await bcrypt.hash(req.body.password, BCRYPT_ROUNDS);
 
     // INSERT (parameterized / prepared statement)
-    await pool.execute(
+    const [result] = await pool.execute(
       `INSERT INTO users
         (full_name, email, phone_country, phone_country_code, phone_number, phone_number_e164, password_hash)
        VALUES (?, ?, ?, ?, ?, ?, ?)`,
       [fullName, email, country, countryCode, phoneNumber, phoneE164, passwordHash]
     );
 
+    // Issue a token so the mobile app can auto-login after signup.
+    // The web frontend ignores `token`/`user` here and redirects to login.
+    const token = signJwt({ id: result.insertId, email });
+    const [rows] = await pool.execute('SELECT * FROM users WHERE id = ? LIMIT 1', [result.insertId]);
+
     return res.status(201).json({
       success: true,
       message: 'Account created successfully. Please log in.',
+      user: rows.length ? publicUser(rows[0]) : undefined,
+      token,
     });
   } catch (err) {
     next(err);
@@ -93,7 +100,8 @@ async function login(req, res, next) {
     const match = await bcrypt.compare(password, user.password_hash);
     if (!match) return invalid();
 
-    // Create JWT + set httpOnly cookie
+    // Create JWT + set httpOnly cookie (web). Also return the token in the body
+    // so the mobile app can store it and send it as "Authorization: Bearer".
     const token = signJwt({ id: user.id, email: user.email });
     res.cookie(COOKIE_NAME(), token, cookieOptions());
 
@@ -101,6 +109,7 @@ async function login(req, res, next) {
       success: true,
       message: 'Logged in successfully',
       user: publicUser(user),
+      token, // used by mobile; harmlessly ignored by the web frontend
     });
   } catch (err) {
     next(err);
